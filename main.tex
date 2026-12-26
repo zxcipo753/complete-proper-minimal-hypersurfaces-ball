@@ -1,0 +1,927 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,62,105}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Complete proper minimal hypersurfaces in a ball},
+ pdfauthor={Peiwei Wu and Qian Peng}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Dc}{\overline{\mathbb D}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\db}{\partial_{\bar z}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ang}{e^{i\theta}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\bfseries Complete proper minimal hypersurfaces in a ball}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each $n\ge 3$ we construct a complete proper minimal immersion of
+$\D\times\Sph^{n-2}$ into the Euclidean unit ball of dimension $n+1$.
+It extends continuously to the compact product, taking its boundary to the unit sphere.
+The construction also works near any orbit of maximal radius in a bounded
+$C^2$ domain invariant under rotations fixing a two-plane.
+In M{\o}ller's spinor representation we compute the second-order normal displacement
+of a rapidly oscillating perturbation. Its sign allows us to decrease a boundary
+deficit uniformly. Separate finite families of perturbations increase intrinsic
+distance while moving the entire profile by arbitrarily little.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\D=\{z\in\C:|z|<1\}$ and write $B^{n+1}$ for the open Euclidean unit ball.
+A complete immersion into $B^{n+1}$ can have its whole image in a smaller concentric ball.
+To be proper it must leave every such ball along every divergent sequence.
+For the product in the following theorem the sphere factor is compact, so this
+condition amounts to a uniform limit in the disk variable.
+
+\begin{theorem}\label{th:ball}
+For every integer $n\ge3$ there is a smooth complete proper minimal immersion
+\[
+ \Phi:\D\times\Sph^{n-2}\longrightarrow B^{n+1}
+ \quad\text{with}\quad
+ \lim_{r\uparrow1}\ \inf_{\substack{|z|\ge r\\ \omega\in\Sph^{n-2}}}
+                  |\Phi(z,\omega)|=1 .
+\]
+It extends continuously to $\Dc\times\Sph^{n-2}$.
+Given $\eps>0$, one can arrange that
+$|\Phi(z,\omega)-(0,0,\omega)|<\eps$ throughout the compact product.
+\end{theorem}
+
+In particular, the radius of rotation can stay uniformly positive.
+We use the splitting $\R^{n+1}=\R^2\times\R^{n-1}$, and let $O(n-1)$ act
+on the last factor. For a point $(y,w)$ its orbit radius is $|w|$.
+
+\begin{theorem}\label{th:domain}
+Let $n\ge3$ and let $\Omega\subset\R^{n+1}$ be a bounded $O(n-1)$-invariant
+domain with $C^2$ boundary. Choose an orbit $\mathcal O$ on which the orbit
+radius attains its maximum on $\overline\Omega$. In any neighborhood of
+$\mathcal O$ there is an $O(n-1)$-equivariant smooth complete minimal immersion
+of $\D\times\Sph^{n-2}$, proper into $\Omega$, extending continuously to the
+compact product with boundary in $\partial\Omega$.
+\end{theorem}
+
+\paragraph{Related work.}
+Nadirashvili \cite{Nad} constructed a complete bounded minimal disk in $\R^3$.
+Mart\'in and Morales \cite[Theorem A]{MM} obtained complete proper minimal disks
+in every convex domain of $\R^3$. Alarc\'on, Drinovec Drnov\v sek, Forstneri\v c
+and L\'opez \cite[Theorem 1.2]{ADFL} proved a continuous boundary extension
+and approximation theorem for complete proper conformal minimal immersions
+of bordered Riemann surfaces into smoothly bounded strictly convex domains.
+The source in these results has real dimension two, even when the ambient
+dimension is large.
+
+For hypersurfaces M{\o}ller \cite[Theorem 1]{Mol} obtained complete bounded
+minimal immersions with the topology of Theorem~\ref{th:ball}. In his
+normalization $|\Phi|\le5/8$, so the preimage of a compact subball is the
+entire source. His Proposition~14 gives an upper bound on the increase in
+the squared distance of a profile from its initial point. Properness in
+the ball requires control of the distance to the sphere at every angle.
+Properness in the whole Euclidean space is a separate question. Aryan and
+McWeeney \cite[Theorem 2]{AM} construct complete embedded hypersurfaces
+that are nonproper in $\R^{n+1}$.
+
+\paragraph{The second-order term.}
+Put $k=n-2$. The immersion is obtained by rotating a disk
+$Y=(y_1,y_2,t)$ in the half-space $t>0$,
+\[
+                  (z,\omega)\longmapsto (y_1(z),y_2(z),t(z)\omega).
+\]
+Writing $Y=t_0e_3+X$ with $X(0)=0$, we have
+$|Y|^2=t_0^2+2t_0X_3+|X|^2$. The term $2t_0X_3$ can have either sign.
+At a boundary point put $\nu=Y/|Y|$. Suppose the leading displacement
+is $a e$, where $|e|=1$ and $e\perp\nu$. An error of order $a^2$ in the normal
+direction could cancel the entire gain $a^2$ in squared radius.
+We show that the nonlinear equation produces a specific second term
+\[
+                      \frac{k\nu_3}{4t}\,a^2\nu .
+\]
+Thus the gain to second order is $(1+k/2)a^2$. The calculation comes from
+pairing two spinors of opposite angular frequencies after radial integration.
+It also gives a positive gain at a flat part of a profile boundary with
+vertical normal. This is why Theorem~\ref{th:domain} needs no convexity assumption.
+
+The two uses of oscillation in the proof have different scales.
+One perturbation reduces the boundary deficit by a fixed proportion. These
+perturbations have summable amplitudes. To obtain completeness we adapt the
+fixed boundary comparison of \cite[Lemma 4.2]{ADFL}. We hold the resulting
+profile fixed as a reference and make $m$ more perturbations of size $1/m$.
+Each increases the squared distance from that reference by at most a constant
+times $m^{-2}$ and adds a crossing length of at least $1/(1024m)$.
+The excursion tends to zero as $m$ grows, while the total crossing length
+stays bounded below. The estimates hold on the full disk at every step.
+
+We use M{\o}ller's spinor system, weighted inverse and removal of zeros
+\cite[Sections 2--4]{Mol}, giving the proofs needed here. The leading
+oscillation is related to the construction for null curves in
+\cite[Section 3]{AF}. M{\o}ller \cite[Lemmas 12--13]{Mol} already chooses
+a direction that varies along the circle and approximates it by a
+trigonometric polynomial. In Proposition~\ref{prop:wave} we use the angular
+coefficient directly, estimate its derivative in the error equation and
+compute the resonant normal displacement with a uniform cubic remainder.
+Sections~\ref{sec:geom} and~\ref{sec:limit} apply this estimate to the two
+kinds of perturbation and pass to the limit.
+
+\section{The profile equation}\label{sec:system}
+
+We write $z=x+iy$ and $\db=(\partial_x+i\partial_y)/2$.
+For $u=(a,b)\in\C^2$ put
+\begin{align*}
+ F(u)&=(a^2-b^2,i(a^2+b^2),2ab),&
+ J(u)&=(\bar b,-\bar a),\\
+ M(u)&=(2\re(\bar a b),2\im(\bar a b),|b|^2-|a|^2),&
+ G(u)&=\frac{k}{4}M_3(u)J(u).
+\end{align*}
+Let $\B$ be the symmetric complex bilinear polarization of $F$, with
+$\B(u,u)=F(u)$. Direct expansion gives
+\begin{gather}
+ |M(u)|=|u|^2,\qquad \B(u,J(u))=M(u),\qquad
+ |\B(u,v)|\le 2|u||v|,\label{eq:algebra}\\
+ F(u)\cdot F(u)=F(u)\cdot M(u)=0,\qquad
+ |\re(\zeta F(u))|=|\zeta||u|^2\quad(\zeta\in\C).\label{eq:null}
+\end{gather}
+Here the dot product is extended bilinearly. Indeed the first two components
+of $\B(u,v)$ use $av_1$ and $bv_2$ in place of $a^2$ and $b^2$, and the
+third is $av_2+bv_1$. The real and imaginary parts of $F$ are orthogonal
+of equal length since $|F|^2=2|u|^4$ and $F\cdot F=0$.
+
+Fix $t_0>0$ and let $e_3=(0,0,1)$. For every continuous spinor $u$ define
+\begin{equation}\label{eq:profile}
+ Y_u(z)=t_0e_3+\re\int_0^1 z F(u(sz))\dd s,\qquad
+ t_u=(Y_u)_3,\qquad Q(u)=G(u)/t_u
+\end{equation}
+where the quotient is used only for $t_u>0$.
+A solution on $\Dc$ is continuous there, has $t_u>0$ there and satisfies
+\begin{equation}\label{eq:system}
+                        \db u= Q(u)
+\end{equation}
+in distributions on $\D$. We use the same convention for solutions on
+$\D$ without boundary conditions. In particular $u=0$ is an allowed starting
+solution. We record two consequences of the definitions, valid also for
+spinors that do not solve \eqref{eq:system}. Along each ray, with the angular
+argument suppressed,
+\begin{align}
+ |Y_v(r)-Y_w(r)|&\le 2\int_0^r(|v|+|w|)|v-w|\dd s,\label{eq:radial}\\
+ |Q(v)-Q(w)|&\le k\big((|v|^2+|w|^2)|v-w|+|w|^3|t_v-t_w|\big)
+ \quad(t_v,t_w\ge1/2).\label{eq:Q}
+\end{align}
+For the second bound, use $|M_3(v)-M_3(w)|\le(|v|+|w|)|v-w|$,
+$|J(v)|=|v|$ and $|t_v^{-1}-t_w^{-1}|\le4|t_v-t_w|$.
+
+\begin{lemma}\label{lem:regularity}
+Every solution is smooth in the open disk. On compact subdisks a family with
+$|u|+|Q(u)|$ uniformly bounded is uniformly $3/4$-H\"older continuous.
+\end{lemma}
+\begin{proof}
+For $g$ continuous of compact support in the plane let
+$\mathcal Cg(z)=\pi^{-1}\int g(\zeta)/(z-\zeta)\dd A(\zeta)$, where $dA$
+is area measure. Integration on circles centered at the pole gives
+$\db(1/(\pi z))=\delta_0$ in distributions. Indeed in polar coordinates
+the angular derivative integrates to zero and the radial integral of the
+test function's derivative gives minus its value at zero after averaging.
+For a smooth cutoff $\chi$ supported in the disk,
+\[
+                \chi u=\mathcal C(\chi Q(u)+(\db\chi)u).
+\]
+This follows by convolution with the compactly supported distribution
+$\db(\chi u)$. For bounded data in a fixed disk the difference of two
+Cauchy integrals at separation $h<1/4$ is bounded by a constant times
+$\|g\|_\infty h(1+|\log h|)$ on compact sets. Integrate each kernel within
+$2h$ of the two poles, and use $2h/|z-\zeta|^2$ away from them. This gives
+the asserted exponent.
+
+For clarity, if $g$ is compactly supported and $\alpha$-H\"older,
+$0<\alpha<1$, the derivative $\partial_z\mathcal Cg$ is locally
+$\alpha/2$-H\"older. On each fixed compact set take $R$ so large that
+$g(z-\xi)=0$ there for $|\xi|\ge R$. The derivative is
+\[
+       -\frac1\pi\int_{|\xi|<R}
+            \frac{g(z-\xi)-g(z)}{\xi^2}\dd A(\xi).
+\]
+For smooth data this follows by integration by parts outside a small
+circle, using the zero circular average of $\xi^{-2}$. Mollification and
+the integrable bound $O(|\xi|^{\alpha-2})$ give the formula in distributions
+for H\"older data. For the difference at separation $h$, use
+$O(\min\{|\xi|^\alpha,h^\alpha\})$ in the numerator. The resulting
+$O(h^\alpha(1+|\log h|))$ bound suffices. Together with $\db\mathcal Cg=g$
+this gives one continuous derivative, as is also seen by mollifying.
+Higher derivatives follow by commuting derivatives with convolution.
+On concentric compact subdisks the radial formula \eqref{eq:profile}
+preserves every $C^{j,\alpha}$ class by differentiation under the integral.
+Thus the cutoff identity can be iterated, halving the positive exponent
+at each finite step.
+\end{proof}
+
+\begin{lemma}\label{lem:rotate}
+For a solution,
+\[
+ (Y_u)_x-i(Y_u)_y=F(u),\qquad
+ \Delta Y_u=\frac{k}{t_u} M_3(u)M(u).
+\]
+If $u$ is nowhere zero on $\D$, the rotation of $Y_u$ is a smooth minimal
+immersion with metric
+\begin{equation}\label{eq:metric}
+                |u|^4|dz|^2+t_u^2 g_{\Sph^k}.
+\end{equation}
+For a solution on $\Dc$, $Y_u$ is $C^1$ up to the circle and
+$|Y_u(r\ang)-Y_u(\ang)|\le\|u\|_\infty^2(1-r)$.
+\end{lemma}
+\begin{proof}
+The identity $\db F(u)=2\B(u,Q(u))=k M_3(u) M(u)/(2t_u)$ has real right
+side. Writing $F=U-iV$ gives $U_y=V_x$, so $U\dd x+V\dd y$ is exact
+and its radial integral gives the first assertion. The real part gives
+the Laplacian. The two derivatives extend continuously when $u$ does,
+and integration along radii and circles gives the boundary assertions.
+
+By \eqref{eq:null}, $U,V$ have length $|u|^2$ and are orthogonal
+to each other and to $\nu=M(u)/|u|^2$. This proves \eqref{eq:metric}
+since the angular directions are orthogonal to the rotated profile plane.
+With normal $(\nu_1,\nu_2,\nu_3\omega)$, the two profile directions
+contribute $\nu\cdot\Delta Y_u/|u|^4=k\nu_3/t_u$ to the trace of the
+second fundamental form. Each great circle of the orbit, parametrized
+by arc length, contributes $-\nu_3/t_u$. The trace vanishes.
+\end{proof}
+
+\section{Weighted solutions and nonvanishing}\label{sec:inverse}
+
+We give the estimates for the right inverse of \cite[Lemma 10]{Mol}.
+Two different gains are useful. A large fixed coefficient in the interior
+requires a small operator norm, whereas the cubic term near the circle needs
+the full width of a thin annulus.
+
+For $\lambda\ge1$ and an integer $N\ge0$ put
+\[
+ E(z)=e^{-\lambda(1-|z|^2)},\quad h(z)=1+N(1-|z|^2),\quad W=E/h^2,
+ \qquad \|v\|_W=\sup_{\Dc}|v|/W.
+\]
+Write $D(z,\zeta)=1+N(1-z\bar\zeta)$. Define
+\[
+ \T g(z)=\frac1\pi\int_\D
+ e^{2\lambda\bar\zeta(z-\zeta)}
+ \left(\frac{h(\zeta)}{D(z,\zeta)}\right)^4
+ \frac{g(\zeta)}{z-\zeta}\dd A(\zeta).
+\]
+
+\begin{lemma}\label{lem:inv}
+The operator $\T$ maps continuous functions on $\Dc$ to continuous functions
+there, and $\db\T g=g$ on $\D$. For $N\ge1$,
+\begin{equation}\label{eq:inverse}
+ |g|\le b_1 W+b_3 W^3
+ \quad\Longrightarrow\quad
+ \|\T g\|_W\le \frac{2b_1}{\sqrt{\lambda}}+\frac{8b_3}{N}
+ \qquad(b_1,b_3\ge0).
+\end{equation}
+The first bound alone holds for $N=0$, $W=E$.
+For $N\ge1$,
+\begin{equation}\label{eq:weight}
+ \int_0^r W(s)\dd s\le\min\{W(r),1/N\},\qquad
+ \int_0^r W(s)^2\dd s\le W(r)/N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The factor multiplying the Cauchy kernel is smooth on $\Dc^2$,
+holomorphic in $z$ and one on the diagonal. Discarding a disk of radius
+$\eps$ about the pole costs $O(\eps)$ uniformly for fixed parameters.
+This proves continuity by a continuous truncation. The distributional
+identity follows from the fundamental solution used above and Fubini's theorem.
+
+Set $s=|z-\zeta|$. The modulus of the factor times $W(\zeta)/W(z)$ is
+\[
+ e^{-\lambda s^2}\left(\frac{h(z)h(\zeta)}{|D|^2}\right)^2,\qquad
+ |D|^2=h(z)h(\zeta)+N(N+1)s^2 .
+\]
+The Gaussian alone gives a bound $2\int_0^\infty e^{-\lambda s^2}\dd s
+\le2/\sqrt{\lambda}$ after division by $\pi s$ and integration.
+For the cubic weight multiply by $W(\zeta)^2\le h(\zeta)^{-4}$.
+The resulting factor is at most one. Since $2\re D=h(z)+h(\zeta)+Ns^2$,
+it is also bounded for $s>0$ by
+\[
+ \frac{h(z)^2}{|D|^4h(\zeta)^2}
+ \le \frac{4}{|D|^2h(\zeta)^2}\le \frac{4}{N^2s^2}.
+\]
+Splitting at $s=2/N$ gives $2\int_0^\infty\min\{1,4/(N^2s^2)\}\dd s=8/N$.
+Finally $W$ is increasing on radii and $W(s)\le(1+N(1-s))^{-2}$,
+which gives \eqref{eq:weight}.
+\end{proof}
+
+\begin{lemma}\label{lem:remove}
+Suppose $u$ solves \eqref{eq:system} on $\Dc$ with $t_u\ge5/8$.
+For each $0<R<1$ there are solutions arbitrarily close in the uniform
+norm on $\Dc$ that have no zero on $|z|\le R$.
+\end{lemma}
+\begin{proof}
+We include the parameter argument of \cite[Lemma 11]{Mol}.
+Let $B=1+\|u\|_\infty$, $N=0$ and $\sqrt\lambda=100kB^4$.
+For $0<\sigma\le 1/(32B)$ the ball $\|v-u\|_E\le\sigma$ has
+$|v|\le B$ and $t_v\ge1/2$ by \eqref{eq:radial}.
+For two points in this ball,
+$|t_v-t_w|\le4B E\|v-w\|_E$. By \eqref{eq:Q} and Lemma~\ref{lem:inv},
+\[
+ \|\T(Q(v)-Q(w))\|_E\le 12k B^4\lambda^{-1/2}\|v-w\|_E
+                       \le\tfrac15\|v-w\|_E.
+\]
+For a holomorphic $l$ continuous up to the circle with $\|l\|_E\le\sigma/2$,
+the map $v\mapsto u+l+\T(Q(v)-Q(u))$ contracts the ball into itself.
+Its fixed point $v_l$ solves the equation. Subtraction gives
+\begin{equation}\label{eq:param}
+ \|v_l-v_{l'}-(l-l')\|_E\le\tfrac14\|l-l'\|_E .
+\end{equation}
+
+Cover $|z|\le R$ by finitely many compact pieces on each of which
+$e^{-\lambda|z-\zeta|^2}\ge1/2$ for some center $\zeta$.
+On this piece use the holomorphic scalar
+$b_\zeta(z)=E(\zeta)e^{2\lambda\bar\zeta(z-\zeta)}$,
+whose modulus is $E(z)e^{-\lambda|z-\zeta|^2}$.
+Starting with $l=0$, add $b_\zeta p$ for $p$ in a small ball in $\C^2$,
+one piece at a time. For $J_0$ pieces restrict each $|p|$ to
+$\sigma/(2J_0)$ and shrink further to preserve nonvanishing on previous
+pieces, using \eqref{eq:param} and compactness.
+On the current piece, $v(p)=v_{l+b_\zeta p}$ satisfies
+\[
+                |v(p)(z)-v(p')(z)|\ge\tfrac14 e^{-\lambda}|p-p'|.
+\]
+Thus each $z$ excludes at most one parameter by the equation $v(p)(z)=0$.
+On the set of points excluding a parameter, that parameter is a
+$3/4$-H\"older function of $z$, by the last inequality and the uniform part
+of Lemma~\ref{lem:regularity}. Cover the piece by $O(h^{-2})$ squares of
+side $h$. Their excluded parameters have total outer four-volume
+$O(h^{-2}h^3)$, which tends to zero. An allowed choice therefore exists
+at every stage. Letting $\sigma$ tend to zero proves the lemma.
+\end{proof}
+
+\section{The normal displacement of one oscillation}\label{sec:wave}
+
+We give explicit, deliberately generous bounds so the amplitude threshold
+is independent of the old spinor and of all angular derivatives. Those data
+affect only the frequency. Fix a number $K\ge1$ for use later and set
+\begin{equation}\label{eq:H}
+                    H=10^{12}(1+k+K).
+\end{equation}
+For a function $p$ on the circle we write $p=p(\theta)$ also along each
+open ray. Put $Y=Y_u$, $T(\theta)=t_u(\ang)$.
+
+\begin{proposition}\label{prop:wave}
+Let $u$ solve \eqref{eq:system} on $\Dc$ with $t_u\ge3/4$.
+Suppose $p:\Sph^1\to\C^2$ is $C^1$ and $|p|\le1$. Fix
+$0<d\le H^{-26}$, $0<R<1$ and $\eta>0$. With
+\[
+ L=2N+1,\quad A=\sqrt{Ld},\quad q=\frac{G(p)}{T}
+   =\frac{kM_3(p)J(p)}{4T},\quad B\ge1+\|u\|_\infty,
+\]
+take any integer $N$ satisfying
+\begin{equation}\label{eq:chooseN}
+\begin{gathered}
+ N\ge16,\qquad \frac{B^4}{\sqrt N}\le d^3,\qquad
+ \|p'\|_\infty+\|q'\|_\infty\le Nd^2,\\
+ 1-\frac1{2N}>R,\qquad
+ \frac{2H^2}{N^{3/2}(1-R^2)^2}<\eta/2 .
+\end{gathered}
+\end{equation}
+There is a solution $u^+$ on $\Dc$, within $\eta$ of $u$ on $|z|\le R$,
+nonzero on $|z|\le1-1/(4N)$. Writing $Y^+=Y_{u^+}$, we have on the whole
+closed disk
+\begin{equation}\label{eq:wave}
+\begin{split}
+ Y^+(r\ang)-Y(r\ang)
+    &=d r^L\re(e^{iL\theta}F(p))
+       +\frac{k d^2}{4T}r^{2L}M_3(p)M(p)+\mathcal E,\\
+ |\mathcal E|&\le H^{20}d^3,\qquad |Y^+-Y|\le2d.
+\end{split}
+\end{equation}
+If $|p|\ge1/2$ on the circle, then
+\begin{equation}\label{eq:ring}
+ |u^+|\ge A/8\quad\text{on}\quad
+ \mathcal A_N=\{1-1/(2N)\le |z|\le1-1/(4N)\}.
+\end{equation}
+\end{proposition}
+
+The point of \eqref{eq:wave} is that the error is of third order uniformly
+in $r$. The leading term comes from a spinor $P=A z^N p$. As $G$ has
+one more conjugate factor than unconjugated factors, $G(P)$ has angular
+factor $e^{-iN\theta}$ apart from its slowly varying coefficient.
+We integrate this term once before solving for the error. The resulting
+spinor has angular factor $e^{-i(N+1)\theta}$, so its product with $P$
+has no angular oscillation after multiplication by the radial differential
+$\ang\dd r$.
+
+\begin{proof}
+\emph{The approximate solution.}
+Use $W$ and $\T$ from Section~\ref{sec:inverse} with $\lambda=N/16$.
+For $0\le r\le1$ we have
+\begin{equation}\label{eq:dom}
+ r^{N-1}\le10^9 W^3,\quad (1-r)W\le1/N,\quad
+ B/A\le d^2,\quad A/N\le1,\quad A^2/N\le3d .
+\end{equation}
+Indeed, with $s=N(1-r^2)$ the quotient in the first bound is at most
+$(1+s)^6 e^{-s/4}\le24^6$. The last three follow from \eqref{eq:chooseN}.
+Define, with value zero at the origin,
+\[
+                  P=A z^N p,\qquad V=A d z^N\bar z^L q .
+\]
+Both are $C^1$, since $N\ge16$. We have $|q|\le k$ and
+\begin{align}
+ |P|&\le H A W^3,\qquad |V|\le H A d W^3,\label{eq:PV}\\
+ |\db P|+\left|\db V-\frac{G(P)}{T}\right|
+       &\le H A N d^2 W^3 .\label{eq:angular}
+\end{align}
+In fact $\db\bar z^L=L\bar z^{2N}$ and
+$G(P)=A^3 z^N\bar z^{2N}G(p)$, so the radial monomial contributes
+exactly $G(P)/T$. Each derivative of an angular coefficient contributes
+its angular derivative times $i\ang/(2r)$. This gives \eqref{eq:angular}
+by \eqref{eq:chooseN} and \eqref{eq:dom}.
+
+\smallskip
+\noindent\emph{Contraction estimate.}
+Consider the tube $\|v-u\|_W\le H^2 A$.
+For $v,w$ in the tube put $b=\|v-w\|_W$. From \eqref{eq:radial} and
+\eqref{eq:weight},
+\begin{equation}\label{eq:tube}
+ |t_v-t_w|\le4b\int_0^r (B W+H^2 A W^2)\dd s
+             \le H^3 b\min\{BW,A/N\}.
+\end{equation}
+For the first bound in the minimum use $A/N\le1$ and for the second
+use $B\le A$. In particular $|t_v-t_u|\le3H^5d<1/8$.
+Using $|v|,|w|\le B+H^2 A W$ in \eqref{eq:Q} gives
+\begin{align*}
+ |Q(v)-Q(w)|
+ &\le4kb\left(B^2 W+H^4 A^2 W^3+
+                H^3 B^4 W+H^9 A^4 W^3/N\right)\\
+ &\le H^{11} b (B^4 W+A^2 W^3).
+\end{align*}
+Here the $B^3$ term in $|w|^3$ uses $BW$ from \eqref{eq:tube} and the
+$H^6 A^3W^3$ term uses $A/N$. Consequently \eqref{eq:inverse} gives
+\begin{equation}\label{eq:contract}
+ \|\T(Q(v)-Q(w))\|_W
+       \le 8H^{11}(B^4/\sqrt N+A^2/N)b\le H^{12}d b .
+\end{equation}
+
+\smallskip
+\noindent\emph{Error after cancellation.}
+Write $U=u+P+V$. We seek $u'=U+w$ by the equation
+\begin{equation}\label{eq:fix}
+             w=\T\big(Q(U+w)-Q(u)-\db P-\db V\big).
+\end{equation}
+At $w=0$ the contribution of $Q(U)-Q(u+P)$ to its right side has
+norm at most $H^{13}A d^2$ by \eqref{eq:contract}. The two derivative
+errors in \eqref{eq:angular} cost at most $8H A d^2$.
+To estimate the rest set $v=u+P$ and split it as
+\begin{align*}
+ Q(v)-Q(u)-G(P)/T
+   ={}&\frac{G(v)-G(u)-G(P)}{t_v}\\
+      &+G(u)(1/t_v-1/t_u)+G(P)(1/t_v-1/T).
+\end{align*}
+The first numerator is bounded by $2k(B^2|P|+B|P|^2)$ by expanding
+$M_3(u+P)J(u+P)$. For the other two terms use
+\[
+ |t_v-t_u|\le H^4 A B W,\qquad
+ |t_v-T|\le3H^5d+B^2(1-r).
+\]
+These are \eqref{eq:tube} and Lemma~\ref{lem:rotate}.
+In the last term $(1-r)|P|^3\le H^3 A^3 W^3/N$ by \eqref{eq:dom}
+and \eqref{eq:PV}. Thus the modulus of the displayed sum is bounded by
+\[
+ H^{10}A\big[B^4 W+
+     (B^2+BA+d A^2+B^2 A^2/N)W^3\big].
+\]
+Apply \eqref{eq:inverse} and divide the resulting $W$-norm bound by
+$H^{10}A$. This gives
+\[
+ 8\left(\frac{B^4}{\sqrt N}+\frac{B^2}{N}+\frac{BA}{N}
+       +d\frac{A^2}{N}+\frac{B^2}{N}\frac{A^2}{N}\right)
+ \le 8(5d^3+3d^2+3d^4)\le H d^2 .
+\]
+Indeed $B^2/N\le B^4/\sqrt N\le d^3$ and
+$BA/N=(B/A)(A^2/N)\le3d^3$ by \eqref{eq:dom}. Thus this part of the
+right side of \eqref{eq:fix} has norm at most $H^{11}A d^2$.
+
+The ball $\|w\|_W\le H^{16}A d^2$ places $U+w$ inside the tube by
+\eqref{eq:PV}. The estimates at zero and \eqref{eq:contract} show that
+the right side of \eqref{eq:fix} maps this ball into itself with Lipschitz
+constant $H^{12}d<1/2$. The space is complete since $W$ is positive
+and continuous on $\Dc$. Its fixed point gives a solution $u'$ with
+$t_{u'}\ge5/8$. On $|z|\le R$ the change is at most
+$H^2 A W(R)<\eta/2$ by \eqref{eq:chooseN}.
+If $|p|\ge1/2$ and $r\ge1-1/(2N)$, then $r^N\ge1/2$ and
+\[
+ |u'|\ge A(1/4-d^2-Hd-H^{16}d^2)>A/8 .
+\]
+
+\smallskip
+\noindent\emph{Radial integration.}
+In $F(u')-F(u)$ retain $F(P)$ and $2\B(P,V)$. Their radial integrals,
+including the real part, give respectively
+\[
+ d r^L\re(e^{iL\theta}F(p)),\qquad
+ \frac{2 A^2 d}{2L}r^{2L}\B(p,q)
+   =\frac{k d^2}{4T}r^{2L}M_3(p)M(p).
+\]
+For the second equality the integrand before integration contains
+$\ang z^{2N}\bar z^L=r^{2L-1}$ and $\B(p,q)$ is real.
+For the omitted terms use $\|P+V+w\|_W\le H^2 A$ and
+$\|w\|_W\le H^{16} A d^2$. The mixed term with $u$, the terms containing
+$w$ in $F(P+V+w)$, and $F(V)$ together have radial integral bounded by
+\[
+       \frac{4BH^2 A+4H^{18}A^2d^2+2H^2A^2d^2}{N}
+       \le \tfrac12 H^{20}d^3 ,
+\]
+by \eqref{eq:weight} and \eqref{eq:dom}. This uses
+$F(P+V+w)-F(P+V)=\B(2(P+V)+w,w)$.
+
+Finally apply Lemma~\ref{lem:remove} at radius $1-1/(4N)$.
+By \eqref{eq:radial} we can keep the additional profile change below
+$H^{20}d^3/2$, preserve the strict lower bound on the annulus when required,
+and keep the spinor change on $|z|\le R$ below $\eta$ in total.
+This gives $u^+$. The bound $2d$ follows from \eqref{eq:null},
+$T\ge3/4$ and $d\le H^{-26}$.
+\end{proof}
+
+\section{Controlling the boundary and the metric}\label{sec:geom}
+
+We work near $e_3$ in profile space. Suppose $f$ is a $C^2$ function
+on a neighborhood of the closed ball $U=\overline B_\rho(e_3)\subset\R^3$,
+$0<\rho\le1/4$, with
+\begin{equation}\label{eq:graph}
+ f(e_3)=0,\quad f_t\ge3/4,\quad |\nabla f|\le2,\quad
+ D^2 f\ge-(k/128)I,\quad \|D^2f\|\le K
+ \quad\text{on }U .
+\end{equation}
+Here $t$ is the third coordinate and the Hessian norm is the operator norm.
+For the unit ball we take $f(Y)=(|Y|^2-1)/2$, $K=1$.
+All applications of Proposition~\ref{prop:wave} start with $Y(\Dc)\subset U$.
+We arrange below that the resulting profiles also stay there.
+
+\paragraph{Choosing directions.}
+Every $C^1$ map $\nu:\Sph^1\to\Sph^2$ has a $C^1$ lift
+$\sigma:\Sph^1\to\C^2$ with $|\sigma|=1$ and $M(\sigma)=\nu$.
+Here are details to avoid a choice of phase at a seam.
+For $\nu_3>-1$ one can take
+\[
+ b=\sqrt{(1+\nu_3)/2},\qquad a=(\nu_1-i\nu_2)/(2b).
+\]
+For a general curve the rank-one Hermitian projection onto the required
+line is
+\[
+ \Pi(\theta)=\frac12
+ \begin{pmatrix}1-\nu_3&\nu_1-i\nu_2\\
+                 \nu_1+i\nu_2&1+\nu_3\end{pmatrix}.
+\]
+Solve $\sigma'=[\Pi',\Pi]\sigma$ on the line starting from a unit vector
+in the range at zero. The coefficient is skew-Hermitian and
+$[[\Pi',\Pi],\Pi]=\Pi'$ by differentiating $\Pi^2=\Pi$.
+Hence the norm is preserved and $\Pi\sigma=\sigma$ by uniqueness.
+After one period the lift differs by a constant unit phase $e^{i\gamma}$.
+Multiplication by $e^{-i\gamma\theta/(2\pi)}$ makes it periodic without
+changing $M$. In either construction $\sigma\sigma^*=\Pi$ gives the
+claimed identities.
+
+\subsection{An outward perturbation}
+Write $Y_b=Y(\ang)$ and choose a positive $C^1$ function
+$\mu\le1$ on the circle. Use the lift above to take
+\[
+ \nu=\nabla f(Y_b)/|\nabla f(Y_b)|,\qquad p=\mu\sigma,\qquad
+ a=d r^L\mu^2 .
+\]
+In \eqref{eq:wave} the leading summand has length $a$ and is perpendicular
+to $\nu$. Thus
+\begin{equation}\label{eq:short}
+ \delta Y:=Y^+-Y=a e+\frac{k\nu_3}{4T} a^2\nu+\mathcal E,
+ \qquad e\perp\nu,\quad |e|=1 .
+\end{equation}
+
+\begin{lemma}\label{lem:advance}
+With $c=k/16$ and $C=k+4K$, if both profiles take values in $U$, then
+\begin{equation}\label{eq:advance}
+ c a^2-H^{22}d^3\ \le\ f(Y^+)-f(Y)\
+                  \le C a^2+H^{22}d^3 \quad\text{on }\Dc .
+\end{equation}
+For the ball there is the more precise estimate
+\begin{equation}\label{eq:ball}
+ \left||Y^+|^2-|Y|^2-(1+k/2)a^2\right|\le H^{22}d^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $(1-r)r^L\le1/L$, the replacement of $\nabla f(Y)$ by
+$\nabla f(Y_b)$ in the linear term paired with the first two summands
+of \eqref{eq:short} costs at most $2KB^2d/N$. Those summands have combined
+norm at most $2a$. Hence
+\[
+ \left|\nabla f(Y)\cdot\delta Y-\frac{k f_t(Y_b)}{4T}a^2\right|
+          \le 2KB^2d/N+2H^{20}d^3 .
+\]
+Taylor's remainder lies between $-k|\delta Y|^2/256$ and $K|\delta Y|^2/2$.
+Use $|\delta Y|^2\le 8a^2+2H^{40}d^6$ and
+$3k/20\le k f_t(Y_b)/(4T)\le 2k/3$.
+The lower coefficient is at least $3k/20-k/32>c$, and the upper
+coefficient is at most $2k/3+4K\le C$. Since $B^2/N\le d^3$,
+the errors fit in \eqref{eq:advance}.
+For the ball $f_t(Y_b)=T$. Orthogonality in \eqref{eq:short} gives
+$\big||\delta Y|^2-a^2\big|\le k^2d^4+4d H^{20}d^3+H^{40}d^6$.
+Using the exact Taylor remainder $|\delta Y|^2/2$ gives \eqref{eq:ball}.
+\end{proof}
+
+\subsection{Length at a fixed profile}
+
+A sequence of small displacements tangent to a sphere can travel far
+along it. In particular, a bound on the radius alone does not keep a profile
+away from $t=0$. Alarc\'on, Drinovec Drnov\v sek, Forstneri\v c and
+L\'opez \cite[Lemma 4.2]{ADFL} increase intrinsic distance while controlling
+the squared distance to a fixed boundary map by nearly orthogonal
+displacements. For the nonlinear profile equation we hold an entire
+profile $Z$ fixed throughout a block and estimate $|Y-Z|^2$ on the
+closed disk after every perturbation.
+
+\begin{lemma}\label{lem:block}
+Let $Z$ be the profile of a solution on $\Dc$ with values in
+$\overline B_{\rho/2}(e_3)$. For $0<\eps\le\rho/4$ choose
+\[
+         m=\left\lceil H^{22}/\eps^2\right\rceil+\lceil H^{26}\rceil,
+         \qquad d=1/m .
+\]
+There is a sequence of $m$ perturbations as in Proposition~\ref{prop:wave},
+each with $|p|=1$, starting from this solution. At each step $R$ and $\eta$
+may be prescribed from the previous data. Every intermediate profile $Y$
+satisfies $\|Y-Z\|_\infty\le\eps$.
+\end{lemma}
+\begin{proof}
+Hold $Z$ fixed. With $Y$ the current profile set $D_0=Y-Z$.
+The curve $D_0(\ang)$ is $C^1$, so its image has zero three-dimensional
+volume, as seen by covering it by $O(s^{-1})$ balls of radius $O(s)$.
+Choose $|b|<d$ with $b$ off this image. Lift the unit vector
+$(D_0(\ang)-b)/|D_0(\ang)-b|$ to a unit spinor $p$.
+In \eqref{eq:chooseN} increase $B$ to dominate also one plus the sup norm
+of the spinor of $Z$. The first term $P_1$ on the right of \eqref{eq:wave}
+then satisfies
+\[
+ |D_0(r\ang)\cdot P_1|
+       \le d r^L(d+2B^2(1-r)) \le d^2+2B^2d/N .
+\]
+The other terms have combined modulus at most $(k+1)d^2$.
+As long as $|D_0|\le\eps$, expansion of the square with
+$|Y^+-Y|\le2d$ yields
+\[
+            |Y^+-Z|^2\le |Y-Z|^2+H^{22}d^2
+                          \quad\text{on }\Dc .
+\]
+At the start $D_0=0$. After at most $m$ steps the accumulated bound
+is $H^{22}/m\le\eps^2$. Induction keeps every current profile in $U$,
+so $t_u\ge3/4$ whenever the proposition is applied.
+\end{proof}
+
+\section{Construction and passage to the limit}\label{sec:limit}
+
+We first construct a nonvanishing solution for a defining function
+satisfying \eqref{eq:graph}. Denote the profile at the beginning of stage
+$j$ by $Y_j$. Our boundary requirement is
+\begin{equation}\label{eq:gap}
+       g_j/2\le -f(Y_j(\ang))\le g_j
+       \qquad(0\le\theta\le2\pi).
+\end{equation}
+With $c,C$ from Lemma~\ref{lem:advance}, set
+\begin{equation}\label{eq:params}
+ \beta=\frac{c}{16C},\qquad
+ g_0=\min\{H^{-60},(\rho\beta/16)^2\},\qquad
+ g_j=(1-\beta)^j g_0 .
+\end{equation}
+In particular $H^{-1}\le\beta<1/16$.
+Take $t_0\in[1-g_0,1)$ with $f(t_0 e_3)=-3g_0/4$,
+which exists by \eqref{eq:graph}. Start with the zero spinor and
+$Y_0=t_0 e_3$.
+
+\subsection{One stage}
+Put $g=g_j$ and $x(\theta)=-f(Y_j(\ang))/g$.
+Perform the outward perturbation of Lemma~\ref{lem:advance} with
+\begin{equation}\label{eq:choice}
+             d^2=\frac{g}{2C},\qquad
+             \mu^4=x-\frac12+\frac{\beta}{2}.
+\end{equation}
+The right side for $\mu^4$ is positive and at most one. The function is
+$C^1$ by Lemma~\ref{lem:rotate}. Since $d\le\sqrt g\le H^{-30}$,
+\[
+                 H^{22}d^3\le H^{-8}g\le \beta g/32 .
+\]
+Let $Z$ be the new profile. Apply Lemma~\ref{lem:block} at $Z$ with
+$\eps=\beta g/64$ to obtain $Y_{j+1}$. This changes $f$ by at most
+$2\eps=\beta g/32$ throughout the disk, including at intermediate steps
+of the block, relative to $f(Z)$.
+
+Here all the required neighborhood conditions follow by induction.
+The distance from $e_3$ through any completed stages and the next outward
+step, allowing also a block excursion, is bounded by
+\begin{equation}\label{eq:confine}
+ g_0+\sum_{i\ge0}\big(2\sqrt{g_i}+\beta g_i/64\big)
+      \le 7\sqrt{g_0}/\beta <\rho/2 .
+\end{equation}
+Indeed $1-\sqrt{1-\beta}\ge\beta/2$. For the outward step the bound $2d$
+in Proposition~\ref{prop:wave} is available before using any information
+on $f(Y^+)$. Thus $Z$ is in the required smaller ball. Within the
+block Lemma~\ref{lem:block} applies since $\eps\le\rho/4$.
+This verifies the neighborhood bounds without any assumption on the
+length of the iteration.
+
+At $r=1$ the combined estimates give, with $w=x-1/2+\beta/2$,
+\[
+ x-\tfrac12 w-\tfrac{\beta}{16}
+ \ \le\ \frac{-f(Y_{j+1}(\ang))}{g}\
+ \le x-8\beta w+\tfrac{\beta}{16}.
+\]
+Both outer expressions increase with $x$. At $x=1/2$ the lower
+expression is $1/2-5\beta/16\ge (1-\beta)/2$.
+At $x=1$ the upper expression is $1-4\beta-4\beta^2+\beta/16
+\le1-\beta$. This proves \eqref{eq:gap} at the next stage.
+The lower estimate of Lemma~\ref{lem:advance} at \emph{every} $r$ gives
+\begin{equation}\label{eq:no-return}
+             f(Y_{j+1}(z))\ge f(Y_j(z))-\beta g_j/16
+                  \qquad(z\in\Dc).
+\end{equation}
+The same inequality holds with the left side evaluated at any intermediate
+profile of this stage.
+
+\subsection{Protecting the metric}
+Enumerate all individual applications of Proposition~\ref{prop:wave}
+in order by $l=1,2,\ldots$, including the outward steps.
+Use $v_l$ for the solution just after application $l$, $N_l$ for its
+frequency and $R_l=1-1/(4N_l)$. Start with $R_0=1/2$.
+In application $l$ prescribe $R=R_{l-1}$ and take $N_l\ge l+16$
+in addition to \eqref{eq:chooseN}. Thus all the annuli are disjoint,
+in radial order, and $R_l\uparrow1$.
+After the $l$th application let $b_l=\min_{|z|\le R_l}|v_l(z)|>0$.
+For application $l$ use
+\[
+           \eta_l=2^{-l-2}\min\{1,b_1,\ldots,b_{l-1}\}.
+\]
+These prescriptions use only previously obtained data. On $|z|\le R_l$
+the sum of the sup norms of all later changes is at most
+$\sum_{i>l}\eta_i\le 2^{-l-2}b_l\le b_l/8$.
+Thus the spinors converge uniformly on compact subsets of $\D$ to a
+continuous spinor $u$ with $|u|\ge |v_l|/2$ on $|z|\le R_l$ for every $l$.
+
+The profiles converge uniformly on the \emph{closed} disk.
+Indeed, if $Y'$ is any profile obtained after the start of stage $j$,
+including an intermediate profile in a block, then
+\[
+ \|Y'-Y_j\|_\infty\le
+ \sum_{i\ge j}\big(2\sqrt{g_i}+\beta g_i/64\big)
+ =\frac{2\sqrt{g_j}}{1-\sqrt{1-\beta}}+\frac{g_j}{64}\longrightarrow0 .
+\]
+By \eqref{eq:profile} the continuous limit $Y$ equals $Y_u$ on $\D$.
+In particular $t_u\ge3/4$. Compact convergence of $Q(v_l)$ to $Q(u)$
+permits passage to the limit in \eqref{eq:system} against every
+compactly supported test function. Lemmas~\ref{lem:regularity}
+and~\ref{lem:rotate} give a smooth minimal immersion $\Phi$ there.
+
+On each annulus from a length block, \eqref{eq:ring} gives
+$|u|\ge A/16$ for $A=\sqrt{(2N+1)d}$. Since $N\ge B^8d^{-6}$ and
+$d=1/m\to0$ along the blocks, $A\ge\sqrt{2}\,B^4d^{-5/2}\to\infty$.
+Every ray crosses all these annuli. Thus $u$ has no finite continuous
+extension at any point of the circle.
+
+By \eqref{eq:metric} the length element satisfies $ds\ge |u|^2|dr|$,
+regardless of motion in the sphere factor. Every crossing of such an
+annulus therefore has length at least
+\[
+                  \frac{(2N+1)d}{16^2}\,\frac1{4N}
+                        \ge \frac{d}{1024}.
+\]
+Each block therefore contributes at least $1/1024$. For a path starting
+over zero and ending outside a given finite collection of successive
+annuli, the crossing subarcs may be chosen disjointly by first hitting
+the outer radii and taking the last preceding hits of the corresponding
+inner radii. Hence every bounded intrinsic ball about a fixed point
+over zero is contained in a compact subproduct. Since the smooth
+positive metric induces the product topology locally, every Cauchy
+sequence converges. This proves completeness.
+
+
+\subsection{The image and the outer annuli}
+
+On the closed product the formula for $\Phi$ using $Y$ gives a continuous
+extension, and $f(Y)=0$ on $\partial\D$ by \eqref{eq:gap}. To check
+the interior sign define $\widehat f(y,w)=f(y,|w|)$ in the neighborhood
+under consideration. On a minimal immersion the induced Laplacian of an
+ambient function is the trace of its Euclidean Hessian on the tangent
+space. Indeed applying the second derivative chain rule in an orthonormal
+frame adds the pairing of the gradient with the trace of the second
+fundamental form, which vanishes. The two profile directions contribute
+at least $-2k/128$. Each of the $k$ unit orbit directions contributes
+$f_t/t\ge3/5$, by differentiating the Euclidean norm in a direction
+orthogonal to $w$. Thus
+\[
+                \Delta_{\Phi^*g_{\rm Eucl}}(\widehat f\circ\Phi)
+                         \ge 3k/5-2k/128>0 .
+\]
+A nonnegative value in the interior would give an interior maximum on the
+compact product. We conclude that $f(Y)<0$ on $\D$.
+
+We make explicit how far the profile can return from the boundary.
+If $u_j$ is the spinor at the start of stage $j$, put
+\[
+ s_j=1-\frac{g_j}{2(1+\|u_j\|_\infty)^2},\qquad
+ r_j=\max_{0\le i\le j}s_i .
+\]
+Then $r_j\uparrow1$. For $|z|\ge r_j$, Lemma~\ref{lem:rotate} and
+\eqref{eq:gap} give $f(Y_j(z))\ge-2g_j$. Summing \eqref{eq:no-return}
+from $j$ onward gives
+\begin{equation}\label{eq:shell}
+ 0<-f(Y(z))\le 2g_j+\frac{\beta}{16}\sum_{i\ge j}g_i
+            =\frac{33}{16}g_j\qquad (r_j\le |z|<1).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:ball}]
+Use $f(Y)=(|Y|^2-1)/2$ and $\rho=\min\{1/4,\eps\}$. The sign just proved
+places the immersion inside the unit ball. Estimate \eqref{eq:shell} yields
+$1-|\Phi|^2\le33g_j/8$ throughout the $j$th outer collar. A compact subset
+of the open ball has preimage closed in a compact subproduct, hence compact.
+The proximity assertion follows from \eqref{eq:confine} since rotation
+preserves the distance to the corresponding point of the orbit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:domain}]
+The maximum orbit radius is positive and occurs at boundary points.
+Translate in the first two coordinates and dilate so the chosen orbit is
+$\{(0,0,\omega):\omega\in\Sph^k\}$. At any point of this orbit the
+gradient of $|w|$ is the outward unit normal. In a section
+$(y,t)\mapsto(y,t\omega)$ the implicit function theorem therefore writes
+the boundary as $t=h(y)$ with the domain on the side $t<h(y)$.
+Invariance gives this same description for every $\omega$.
+As $h(0)=1$ is a maximum, $\nabla h(0)=0$ and $D^2h(0)\le0$.
+It follows that $f(y,t)=t-h(y)$ satisfies \eqref{eq:graph}
+on a sufficiently small closed ball about $e_3$. More explicitly, one may
+take any $\rho\le1/4$ in the coordinate neighborhood with
+$\sup|\nabla h|\le1$ and $\sup\|D^2h(y)-D^2h(0)\|\le k/128$ for $|y|\le\rho$,
+and $K=1+\sup\|D^2h\|$. Shrink the neighborhood to lie in the prescribed
+one. The construction gives an interior image in $\Omega$ and boundary
+image in $\partial\Omega$. The preimage of a compact subset of $\Omega$
+under the extension is compact and avoids the boundary of the source.
+Undoing the similarity preserves completeness, minimality and properness.
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying script checks polynomial spinor identities, the powers
+and coefficients of the radial integrals, identities for the weighted
+kernel and the affine bounds for the deficit. It tests the height and
+length estimates for selected parameters using exact arithmetic.
+The analytic estimates, existence of solutions and limiting arguments
+are proved above.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\begin{thebibliography}{9}
+\bibitem{ADFL}
+A.~Alarc\'on, B.~Drinovec Drnov\v sek, F.~Forstneri\v c and F.~J.~L\'opez,
+\href{https://doi.org/10.1112/plms/pdv044}{Every bordered Riemann surface is
+a complete conformal minimal surface bounded by Jordan curves},
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{111} (2015), no.~4, 851--886.
+
+\bibitem{AF}
+A.~Alarc\'on and F.~Forstneri\v c,
+\href{https://doi.org/10.1007/s00208-015-1189-9}{The Calabi--Yau problem,
+null curves, and Bryant surfaces},
+\emph{Math. Ann.} \textbf{363} (2015), nos.~3--4, 913--951.
+
+\bibitem{AM}
+S.~Aryan and A.~D.~McWeeney,
+\href{https://arxiv.org/abs/2602.16048}{On the Calabi--Yau conjectures for
+minimal hypersurfaces in higher dimensions},
+arXiv:2602.16048 (2026).
+
+\bibitem{MM}
+F.~Mart\'in and S.~Morales,
+\href{https://doi.org/10.1215/S0012-7094-04-12835-0}{Complete proper minimal
+surfaces in convex bodies of $\R^3$},
+\emph{Duke Math. J.} \textbf{128} (2005), no.~3, 559--593.
+
+\bibitem{Mol}
+N.~M.~M{\o}ller,
+\href{https://arxiv.org/abs/2612.41446}{Calabi's conjectures for hypersurfaces},
+arXiv:2612.41446 (2026).
+
+\bibitem{Nad}
+N.~Nadirashvili,
+\href{https://doi.org/10.1007/s002220050106}{Hadamard's and Calabi--Yau's
+conjectures on negatively curved and minimal surfaces},
+\emph{Invent. Math.} \textbf{126} (1996), no.~3, 457--465.
+\end{thebibliography}
+\end{document}

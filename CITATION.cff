@@ -1,0 +1,40 @@
+cff-version: "1.2.0"
+message: "Please cite the preprint below when using the paper or its accompanying calculations."
+type: software
+title: "Complete proper minimal hypersurfaces in a ball"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "v1.0.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/zxcipo753/complete-proper-minimal-hypersurfaces-ball"
+license: CC-BY-4.0
+keywords:
+  - minimal hypersurfaces
+  - complete proper immersions
+  - Calabi–Yau problem
+  - rotational symmetry
+  - boundary extension
+  - spinor representation
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Complete proper minimal hypersurfaces in a ball"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12
+  date-released: "2026-12-26"
+  version: "v1.0.0"
+  url: "https://github.com/zxcipo753/complete-proper-minimal-hypersurfaces-ball"

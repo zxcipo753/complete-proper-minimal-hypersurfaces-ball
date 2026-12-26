@@ -1,0 +1,40 @@
+{
+  "title": "Complete proper minimal hypersurfaces in a ball",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publisher": "Zenodo",
+  "publication_date": "2026-12-26",
+  "version": "v1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every integer n ≥ 3 we construct a smooth complete proper minimal immersion of the product of the open unit disk and the (n − 2)-sphere into the open unit ball in Euclidean space of dimension n + 1. It extends continuously to the closed disk times the sphere and maps the boundary into the unit sphere. The extension can be made uniformly as close as desired to the map (z, ω) ↦ (0, 0, ω).</p><p>In any bounded C<sup>2</sup> domain invariant under the orthogonal group acting on the last n − 1 coordinates, every neighborhood of any orbit of maximal radius contains such an equivariant immersion, proper into the domain and extending continuously to its boundary.</p><p>The proof computes the second-order normal displacement of an oscillating spinor perturbation with a uniform cubic error bound. Its sign gives a uniform decrease in the boundary deficit. Separate blocks of perturbations increase intrinsic distance while keeping the entire disk profile uniformly close to the profile at the start of each block.</p>",
+  "keywords": [
+    "minimal hypersurfaces",
+    "complete proper immersions",
+    "Calabi–Yau problem",
+    "rotational symmetry",
+    "boundary extension",
+    "spinor representation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/complete-proper-minimal-hypersurfaces-ball",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
